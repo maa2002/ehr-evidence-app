@@ -19,12 +19,12 @@ Execution limits (input size, prompt and output length, concurrency,
 duration, attempts, evidence size) are fixed ceilings in code; config/
 execution_limits.json may lower them but never raise them.
 
-JSON Schemas for the contracts are committed under docs/schemas and must
-match the models; --write-schemas regenerates them.
+The JSON Schemas of the contracts come from the models; --write-schemas
+writes them into a directory.
 
 Usage:
     python -m ehr_evidence_app.evidence.contracts
-    python -m ehr_evidence_app.evidence.contracts --write-schemas
+    python -m ehr_evidence_app.evidence.contracts --write-schemas DIR
 """
 
 from __future__ import annotations
@@ -43,7 +43,6 @@ from ehr_evidence_app.evidence import vocabulary as vocab
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.dirname(os.path.abspath(__file__)))))
 LIMITS_PATH = os.path.join(REPO_ROOT, "config", "execution_limits.json")
-SCHEMA_DIR = os.path.join(REPO_ROOT, "docs", "schemas")
 CONTRACT_VERSION = "1.0"
 
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
@@ -267,7 +266,7 @@ def request_limit_problem(request, limits):
 
 
 def json_schemas():
-    """Return the JSON Schema of each committed contract, by file name."""
+    """Return the JSON Schema of each contract, by file name."""
     # Bundles and candidates build on these contracts.
     from ehr_evidence_app.evidence import record, schema
     from ehr_evidence_app.validation import candidate
@@ -283,28 +282,12 @@ def json_schemas():
 
 
 def schema_text(schema):
-    """Return the canonical committed text of one JSON Schema."""
+    """Return the canonical text of one JSON Schema."""
     return json.dumps(schema, indent=2, sort_keys=True) + "\n"
 
 
-def schema_drift(directory=SCHEMA_DIR, schemas=None):
-    """Return the names of committed schemas that differ from the models."""
-    drift = []
-    for name, schema in (schemas or json_schemas()).items():
-        path = os.path.join(directory, name)
-        try:
-            with open(path, "r", encoding="utf-8") as handle:
-                committed = handle.read()
-        except OSError:
-            drift.append(name)
-            continue
-        if committed != schema_text(schema):
-            drift.append(name)
-    return sorted(drift)
-
-
-def write_schemas(directory=SCHEMA_DIR, schemas=None):
-    """Write the canonical JSON Schemas into the documentation directory."""
+def write_schemas(directory, schemas=None):
+    """Write the canonical JSON Schemas into directory."""
     os.makedirs(directory, exist_ok=True)
     for name, schema in sorted((schemas or json_schemas()).items()):
         with open(os.path.join(directory, name), "w", encoding="utf-8",
@@ -370,7 +353,7 @@ def validate_document(kind, document):
 
 
 def run_checks():
-    """Return problems found in the limits, examples and committed schemas."""
+    """Return problems found in the limits and the examples."""
     problems = []
     try:
         load_limits()
@@ -388,19 +371,18 @@ def run_checks():
         except ValidationError:
             continue
         problems.append("an invalid synthetic %s was accepted" % kind)
-    for name in schema_drift():
-        problems.append("committed schema %s differs from the model" % name)
     return problems
 
 
 def main(argv=None):
-    """Check the contracts, or regenerate the committed JSON Schemas."""
+    """Check the contracts, and write their JSON Schemas when asked."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--write-schemas", action="store_true",
-                        help="regenerate docs/schemas from the models")
+    parser.add_argument("--write-schemas", metavar="DIR",
+                        help="write the JSON Schemas of the contracts into "
+                             "DIR")
     args = parser.parse_args(argv)
     if args.write_schemas:
-        write_schemas()
+        write_schemas(args.write_schemas)
         print("Schemas written: %d" % len(json_schemas()))
     problems = run_checks()
     for problem in problems:

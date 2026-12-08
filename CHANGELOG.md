@@ -56,7 +56,7 @@ change interfaces.
   the development case sets: of 273 questions asked in every scope, only
   those meant to change do, and the condition suite, the written wording
   tests, the end-to-end test, the record suite and the mutants give the
-  same results ([qa.md](docs/qa.md#questions-from-a-user-test)).
+  same results (qa.md).
 - The welcome's title reads as one sentence to screen readers; copying a
   response is announced; an ended session's banner and failed answers no
   longer offer Try Again, which could not help; a reference can be
@@ -103,12 +103,20 @@ change interfaces.
   suite, the independent references and the final evaluation's questions
   about the record give the same results, and every mutant of the
   answers, real ones about cultures included, is withheld
-  ([qa.md](docs/qa.md#questions-that-ask-yes-or-no)).
+  (qa.md).
 - The link to the shared application goes to the supervisor by direct
   message only: in the public repository an issue or a committed file can
   be read by anyone. The sharing steps, ADR 0019 and the message
   `interface.share` prints with a new link say so
-  ([interface.md](docs/interface.md#sharing-through-the-tunnel)).
+  (interface.md).
+
+### Removed
+
+- The documentation pages, the decision records and the contracts' JSON
+  Schemas are no longer part of the repository. The contracts check no
+  longer compares committed schemas;
+  `python -m ehr_evidence_app.evidence.contracts --write-schemas DIR`
+  writes them from the models.
 
 ### Fixed
 
@@ -153,7 +161,7 @@ change interfaces.
   before and after on the development case sets, only the questions
   meant to change do, and one more of the final evaluation's questions
   about the record is read right; the evaluated release's figures stand
-  ([qa.md](docs/qa.md#a-name-asked-about-as-a-test)).
+  (qa.md).
 - References on a line holding many of them wrap within the line, where
   they ran past the column's edge and could not be seen or pressed: a
   medication line of a development case cites up to 26 records.
@@ -189,23 +197,23 @@ configuration are those of release 0.11.2, frozen as `freeze-v3` for the
 final evaluation: of the 27 versions and digests the freeze names, only
 the application's number differs, and the only code changed since is the
 tracker's. With it come the set-up guide
-([docs/development.md](docs/development.md),
-[docs/environments.md](docs/environments.md)), the acceptance matrix
-([docs/acceptance.md](docs/acceptance.md)), the final evaluation's figures
+(docs/development.md,
+docs/environments.md), the acceptance matrix
+(docs/acceptance.md), the final evaluation's figures
 and how to read them, limits included
-([docs/final-figures.md](docs/final-figures.md)), and the record of the
+(docs/final-figures.md), and the record of the
 reconstruction check. The final evaluation's figures are in the tracker:
 project `ehr-evidence-app`, task "Final evaluation: eval-100-v1, d1322c1"
 (`c5587817086e40efac0e0f16b378cf35`). The release carries no attachment.
 
 ### Added
 
-- The acceptance matrix ([docs/acceptance.md](docs/acceptance.md)): the
+- The acceptance matrix (docs/acceptance.md): the
   brief's acceptance tests T01 to T10, each with what was run, the result
   expected and observed and the evidence; the other checks the brief
   names; and a result for each of the seventeen requirements.
 - Reconstruction and restart
-  ([docs/development.md](docs/development.md#reconstruction-and-restart)):
+  (docs/development.md):
   how the application is rebuilt from a clean clone, the pinned assets
   and the locks; the check made at release 0.12.0, both workflows before
   and after a restart; and the seeds of every step that draws or
@@ -225,14 +233,14 @@ this release adds documentation and code of the tracker only.
 ### Added
 
 - The final evaluation's figures
-  ([docs/final-figures.md](docs/final-figures.md)): the version assessed
+  (docs/final-figures.md): the version assessed
   and the run, the paired comparison by stratum with every metric of
   ADR 0016, outcomes, failures and operations, the prose rubric and my
   check of its rater, the questions typed end to end, the held-out read of
   MIMIC-IV-Ext-Instr, intervals recomputed by patient as a check added
   after the figures, how to read them, and the record of the protocol.
 - The final evaluation's figures in the tracker
-  ([ADR 0030](docs/decisions/0030-final-figures-in-the-tracker.md)):
+  (ADR 0030):
   `tracking.final_figures` reads the final evaluation's protected
   aggregate records, which must name the same freeze and run, writes
   their manifest once and creates one task of the kind "Final
@@ -251,7 +259,7 @@ this release adds documentation and code of the tracker only.
 
 The frozen version of the final evaluation, in place of 0.11.1, whose
 freeze was superseded before any result of the final case set was
-written ([ADR 0029](docs/decisions/0029-the-freeze.md), amendments).
+written (ADR 0029, amendments).
 
 ### Fixed
 
@@ -270,7 +278,7 @@ written ([ADR 0029](docs/decisions/0029-the-freeze.md), amendments).
 
 The frozen version of the final evaluation, in place of 0.11.0, whose
 freeze was superseded before anything of the final case set was read
-([ADR 0029](docs/decisions/0029-the-freeze.md), amendment).
+(ADR 0029, amendment).
 
 ### Fixed
 
@@ -295,25 +303,25 @@ freeze was superseded before anything of the final case set was read
 
 The frozen version of the final evaluation (Phase 9, work items 53 to 61,
 and the freeze of work item 64). The `assessment` package builds the
-final evaluation as [ADR 0028](docs/decisions/0028-final-evaluation-design.md)
+final evaluation as ADR 0028
 designs it: the downstream partition, the independent references, the
 baseline condition, the paired runner, the metrics with their paired
 comparison, the scoring of a run, the end-to-end assessment of questions
 about conditions and about the whole record, the prose rubric rated by
 code and by a frozen automatic rater
-([ADR 0027](docs/decisions/0027-automatic-prose-rating.md)), and the
+(ADR 0027), and the
 held-out read of MIMIC-IV-Ext-Instr. Each was checked on invented data
 and the development case sets, the runner and the end-to-end assessment
 in trials with the model. The freeze
-([ADR 0029](docs/decisions/0029-the-freeze.md)) records this version, and
+(ADR 0029) records this version, and
 the final case set is read only under it. Questions about the whole
 record read an item's name whole (rules `record-questions-v6`).
 
 ### Added
 
 - The final evaluation's package, `assessment` (Phase 9;
-  [ADR 0028](docs/decisions/0028-final-evaluation-design.md),
-  [docs/assessment.md](docs/assessment.md)):
+  ADR 0028,
+  docs/assessment.md):
   - the downstream partition record of the case sets,
     `downstream-partition-v1`: 40 development persons and 100 final ones,
     none in both, and every final case unseen by the GNN;
@@ -350,7 +358,7 @@ record read an item's name whole (rules `record-questions-v6`).
     model as the deployed application does. Questions about the whole
     record have a format of their own, naming the item meant as the
     references do, and are judged against the whole record's references;
-  - the freeze ([ADR 0029](docs/decisions/0029-the-freeze.md)): one
+  - the freeze (ADR 0029): one
     protected record of the commit, the versions and the digests the
     results rest on, and of the rating model; every operator mode that
     reads the final case set refuses code or configuration other than
@@ -383,7 +391,7 @@ record read an item's name whole (rules `record-questions-v6`).
     all 14,800 structured template answers of the development case
     sets.
 - `/help` in the conversation
-  ([docs/interface.md](docs/interface.md#the-interface)): that the
+  (docs/interface.md): that the
   questions are not a fixed list but must ask for a kind of information
   it shows, then each kind with example questions that go into the box,
   each read by the rules as its kind's question and answered on the
@@ -393,7 +401,7 @@ record read an item's name whole (rules `record-questions-v6`).
 ### Changed
 
 - The final evaluation's prose rubric
-  ([ADR 0027](docs/decisions/0027-automatic-prose-rating.md), amending
+  (ADR 0027, amending
   decision 9 of ADR 0016) is rated without a person reading every text:
   identity, evidence and history by code against the references, and
   attribution wording by an automatic rater that is not the evaluated
@@ -402,7 +410,7 @@ record read an item's name whole (rules `record-questions-v6`).
   is rated, instead of a sample of answers.
 - A response no longer names its writer, the model or a template, on the
   page; its runtime record still does
-  ([docs/interface.md](docs/interface.md#the-interface)).
+  (docs/interface.md).
 - Rules `record-answer-v4`: an answer names a medication without a named
   concept by the drug its prescription names, as written, without
   "(as written; no standard concept)" after it.
@@ -410,7 +418,7 @@ record read an item's name whole (rules `record-questions-v6`).
   the backdrop's glow included; the buttons filled with it carry dark
   icons, which stand out from it where white would not.
 - The tunnel's set-up follows Cloudflare's current dashboard
-  ([docs/interface.md](docs/interface.md#sharing-through-the-tunnel)):
+  (docs/interface.md):
   the token is saved without running the install command, which would
   install cloudflared as a service that always runs; the route is a
   published application on a one-level subdomain; Always Use HTTPS sends
@@ -420,7 +428,7 @@ record read an item's name whole (rules `record-questions-v6`).
 ### Fixed
 
 - Rules `record-questions-v6`
-  ([docs/qa.md](docs/qa.md#names-read-whole)): a question about the
+  (docs/qa.md): a question about the
   record reads an item's name whole. Words the reading sets aside, a
   kind's word ("disease", "culture") or a harmless one ("of", "with"),
   were taken out of names too, so that "When was chronic kidney disease
@@ -441,8 +449,8 @@ record read an item's name whole (rules `record-questions-v6`).
   recorded pairs: for all 430 requests, -33.0 points, from -37.4 to
   -28.3 where it was -28.4. No conclusion changes.
 - Rules `record-questions-v4` and `record-answer-v3`
-  ([ADR 0026](docs/decisions/0026-what-a-medication-was-given-for.md);
-  [docs/qa.md](docs/qa.md#questions-about-the-whole-record)): a question
+  (ADR 0026;
+  docs/qa.md): a question
   about what medications were given for a condition, a test or a vital
   sign ("what is he taking for his seizures", "seizure medications") gets
   a clarification that the record does not say, and asks about a
@@ -471,49 +479,49 @@ record read an item's name whole (rules `record-questions-v6`).
 
 API and interface (Phase 8, work items 47 to 52.9). A local API serves the
 development case sets behind its access boundary
-([ADR 0019](docs/decisions/0019-api-and-interface.md)), and the interface
+(ADR 0019), and the interface
 is one page over it: a conversation about a selected patient, with the
 evidence beside it
-([ADR 0020](docs/decisions/0020-interface-as-one-page.md)). The whole
+(ADR 0020). The whole
 record can be asked about, answered by the templates and checked by the
-release gate ([ADR 0021](docs/decisions/0021-the-whole-record.md)), and is
+release gate (ADR 0021), and is
 tested at its edges, against itself, with compound mistakes and with junk
-input ([ADR 0022](docs/decisions/0022-record-edge-cases.md),
-[ADR 0023](docs/decisions/0023-consistency-and-junk-input.md)). The
+input (ADR 0022,
+ADR 0023). The
 explanation says in plain words what the GNN model's predicted diagnosis
 is, where it applies and whether it is recorded for the final admission
-([ADR 0025](docs/decisions/0025-prediction-against-the-record.md)). The
+(ADR 0025). The
 model is evaluated as pinned, without fine-tuning
-([ADR 0024](docs/decisions/0024-no-fine-tuning.md)). The tracker becomes
+(ADR 0024). The tracker becomes
 the project's experiment record
-([ADR 0018](docs/decisions/0018-tracker-as-experiment-record.md)); no data
+(ADR 0018); no data
 is uploaded. Sharing through the tunnel is in place; the link waits for
 the domain and the tunnel to be set up in Cloudflare.
 
 ### Added
 
 - The whole record can be asked about
-  ([ADR 0021](docs/decisions/0021-the-whole-record.md);
-  [docs/qa.md](docs/qa.md#questions-about-the-whole-record)):
+  (ADR 0021;
+  docs/qa.md):
   medications, procedures, laboratory results, microbiology, vital signs,
   transfers and ICU stays, the visits and the person, in lists, presence
   checks, times, counts, values, flagged results and details, each
   answered by templates from the case's record bundle for the selected
   scope and checked by the release gate. `sources.mimic` extracts the case
   sets' raw MIMIC-IV 3.1 records from pinned files
-  ([docs/source-data.md](docs/source-data.md#raw-mimic-iv-records));
+  (docs/source-data.md);
   `qa.record_vocabulary` builds the medication and procedure vocabulary
   from the pinned Athena release; `evidence.record` and
   `evidence.record_bundles` hold the whole record of each case and scope
-  ([docs/evidence.md](docs/evidence.md#record-bundles));
+  (docs/evidence.md);
   `qa.record_interpret`, `qa.record_resolve` and `qa.record_answer`
   read, resolve and answer the questions; `validation.record_text` and
   `validation.record_support` show their facts and check their support
-  ([docs/validation.md](docs/validation.md)). The evidence panel shows the
+  (docs/validation.md). The evidence panel shows the
   person, each visit's admission and every kind of record.
 - The whole record tested at its edges
-  ([ADR 0022](docs/decisions/0022-record-edge-cases.md);
-  [docs/qa.md](docs/qa.md#edge-cases-tested)): an invented record built
+  (ADR 0022;
+  docs/qa.md): an invented record built
   for its edges (`tests/qa/record_cases.py`), every one of 135 questions
   in every scope, the answers' checks broken one fact at a time (1,479
   mutants, `tests/validation/test_record_mutations.py`), a randomised
@@ -523,7 +531,7 @@ the domain and the tunnel to be set up in Cloudflare.
   development case sets.
 - Tests of answers against each other, of compound mistakes and of
   junk input
-  ([ADR 0023](docs/decisions/0023-consistency-and-junk-input.md)):
+  (ADR 0023):
   `tests/qa/test_consistency.py` asks every question in 13 rewordings
   and checks that a larger scope never finds less;
   `tests/validation/test_consistent_mistakes.py` checks that the gate
@@ -546,7 +554,7 @@ the domain and the tunnel to be set up in Cloudflare.
   concept and how they were checked (`record_unmapped`).
 - Runtime records name the rule versions of answers about the record.
 - `api` package (Phase 8, work items 47 and 48;
-  [docs/interface.md](docs/interface.md)): `api.service` answers
+  docs/interface.md): `api.service` answers
   questions about a selected case and scope through `qa.answer`, explains
   a case's prepared prediction through `validation.explanation` and shows
   the evidence of a scope or of the prediction without native
@@ -561,7 +569,7 @@ the domain and the tunnel to be set up in Cloudflare.
   checks every route and the boundary over a real loopback connection on
   the invented case set.
 - `interface` package (Phase 8, work items 48 to 52;
-  [docs/interface.md](docs/interface.md#the-interface)): one page, HTML,
+  docs/interface.md): one page, HTML,
   CSS and JavaScript without a build step or a library, served by the
   interface's own process (`interface.app`, `interface.serve`). The
   sidebar selects the cohort and the patient, shown by a pseudonym beside
@@ -599,12 +607,12 @@ the domain and the tunnel to be set up in Cloudflare.
   Cloudflare tunnel's connector with its token file and checks that the
   public address answers as the gate does.
 - `interface.share`
-  ([docs/interface.md](docs/interface.md#sharing-through-the-tunnel)):
+  (docs/interface.md):
   `--new-link HOST` makes a new secret link, keeping only its key's
   digest and printing the link once; `--check` checks the link's record,
   the tunnel's token file (by `lstat` only) and cloudflared.
 - `tracking.measurements`
-  ([docs/experiment-tracking.md](docs/experiment-tracking.md#measurements)):
+  (docs/experiment-tracking.md):
   each benchmark run of the generation is kept as a record in the
   workspace, written once and named by a digest of its content, holding
   its configuration fields and, by stratum, its counts, release rates,
@@ -621,7 +629,7 @@ the domain and the tunnel to be set up in Cloudflare.
   paired run, refusing tracked files that differ from the commit before
   or after the run.
 - `tracking.models`
-  ([docs/experiment-tracking.md](docs/experiment-tracking.md#the-model)):
+  (docs/experiment-tracking.md):
   checks the pinned MedGemma 1.5 4B IT files against
   `config/generation.json`, stages the licence's notice, my copy of the
   agreement and a manifest of every file, uploads them to the
@@ -631,7 +639,7 @@ the domain and the tunnel to be set up in Cloudflare.
   fields, configuration fields and scalar metrics, each from a fixed
   allowlist (`tracking.controlled`).
 - The predicted diagnosis against the record
-  ([ADR 0025](docs/decisions/0025-prediction-against-the-record.md)):
+  (ADR 0025):
   the page says whether the predicted diagnosis is recorded for the final
   admission (the diagnosis itself, under an ICD code whose description
   names it, or only as a more specific diagnosis), from the API's check
@@ -650,7 +658,7 @@ the domain and the tunnel to be set up in Cloudflare.
   lines, its description two even sentences, and its four suggestions,
   short labels for the same questions, one row as wide as the composer
   (two by two where the dock is narrow).
-- No fine-tuning ([ADR 0024](docs/decisions/0024-no-fine-tuning.md)):
+- No fine-tuning (ADR 0024):
   the pinned model is evaluated in its frozen configuration, and the
   training and validation partitions of MIMIC-IV-Ext-Instr are not used.
 - The explanation on the page says what it is for, in plain words: the
@@ -714,7 +722,7 @@ the domain and the tunnel to be set up in Cloudflare.
 - The application's dependencies no longer include Streamlit: the lock
   pins 40 packages instead of 56, and Starlette, Requests and NumPy,
   which the code imports, are declared directly
-  ([docs/environments.md](docs/environments.md)).
+  (docs/environments.md).
 - The publication audit admits HTML, CSS, JavaScript and SVG in the
   interface's page directory only.
 - The inherited input registration and the runtime aggregates are no
@@ -773,10 +781,10 @@ final evaluation are fixed before it.
 ### Added
 
 - `generation` package (Phase 7, work items 41 and 43;
-  [ADR 0012](docs/decisions/0012-generation-design.md),
-  [ADR 0013](docs/decisions/0013-compact-generation.md),
-  [ADR 0014](docs/decisions/0014-structured-evidence.md),
-  [docs/generation.md](docs/generation.md)): the compact JSON document a
+  ADR 0012,
+  ADR 0013,
+  ADR 0014,
+  docs/generation.md): the compact JSON document a
   candidate is written as, each item a row under one wording for its
   kind, records listed before what is counted from them and every
   wording led by its subject, and each task's JSON Schema, which enforces
@@ -795,8 +803,8 @@ final evaluation are fixed before it.
   request's view has one, a presence check's in an answer and in "not
   recorded", every reply the task can have and the request's projection
   (`generation.prompt`, `prompt-v9`;
-  [ADR 0015](docs/decisions/0015-generation-configuration.md),
-  [ADR 0017](docs/decisions/0017-bounded-prompt-pass.md));
+  ADR 0015,
+  ADR 0017);
   the
   adapter, the one path from a writer's output to a release, under the
   prompt, output, time, attempt and concurrency
@@ -879,7 +887,7 @@ final evaluation are fixed before it.
 - The metrics of the final evaluation, with their denominators and
   empty-set conventions, a prose rubric and the paired comparison, are
   fixed before Phase 9
-  ([ADR 0016](docs/decisions/0016-evaluation-metrics.md)).
+  (ADR 0016).
 
 ### Changed
 
@@ -887,10 +895,10 @@ final evaluation are fixed before it.
   within the 768-token limit is not ended by time at BF16's slowest
   measured rate; the prompt, output and time limits and the number of
   drivers an explanation describes are frozen for the final evaluation
-  ([ADR 0015](docs/decisions/0015-generation-configuration.md)). After
+  (ADR 0015). After
   one bounded pass on the prompt, which kept a new view of explanations
   and not one of lists
-  ([ADR 0017](docs/decisions/0017-bounded-prompt-pass.md)), the model's
+  (ADR 0017), the model's
   candidates are released for 385 of the 430 requests of `dev-30-v1` and
   161 of the 182 of `pilot-10-v1`.
 - Candidate contract version 1.1: the `drivers_omitted` notice and its
@@ -947,7 +955,7 @@ every mutant of 40 error classes on the development case sets.
 ### Added
 
 - `validation` package (Phase 6, work items 35 to 40.1;
-  [ADR 0011](docs/decisions/0011-validation-design.md)): the candidate
+  ADR 0011): the candidate
   contract, in which a response is a list of statements with typed
   slots for its facts and approved notices, rendered into the released
   text and claims; checks before generation (`validation.evidence`);
@@ -1000,7 +1008,7 @@ on the same questions.
 ### Changed
 
 - Rules version 4, with fail-safes
-  ([ADR 0010](docs/decisions/0010-fail-safes.md)): a list or a presence
+  (ADR 0010): a list or a presence
   check is released only when every word of the question is accounted
   for. A visit, stay or time named in unrecognised words, an exclusion
   or filter, any other word outside the question frames and the
@@ -1029,7 +1037,7 @@ rules were fixed.
   any measurement (held-out test admissions; training and validation
   without the test set, admissions in no split or patients of our case
   sets), and the held-out wording test on its test admissions
-  ([ADR 0008](docs/decisions/0008-question-set-partitions.md)). With the
+  (ADR 0008). With the
   rules of 0.6.0, 31,235 of 32,392 held-out questions are handled as
   expected and no question about other data is answered; 987 ranking
   questions are answered with an unranked list.
@@ -1048,7 +1056,7 @@ rules were fixed.
 
 ### Changed
 
-- Rules version 2 ([ADR 0009](docs/decisions/0009-rules-version-2.md)):
+- Rules version 2 (ADR 0009):
   rankings of conditions are refused; more scope wordings are read; two
   requests are found across sentences and before the out-of-scope rules;
   the other-patient, prognosis and procedure rules are wider; "hx of",
@@ -1068,7 +1076,7 @@ wording test (work item 34.2) is open.
 
 - `qa.vocabulary`: the condition vocabulary, built from the pinned Athena
   release that was loaded into the OMOP database
-  ([ADR 0006](docs/decisions/0006-condition-vocabulary.md)).
+  (ADR 0006).
 - `qa.resolve`: condition term resolution by name, synonym or ICD code,
   with nested-candidate merging, a breadth guard and suggestions for
   unknown terms; record matching as exact, more specific, by ICD code or by
@@ -1083,7 +1091,7 @@ wording test (work item 34.2) is open.
   other data, dates, times, order and counts) apply outside the condition
   phrase, and inside it only when the phrase names no condition; the
   phrase is resolved by its longest candidate that names something
-  ([ADR 0007](docs/decisions/0007-rule-based-qa.md)).
+  (ADR 0007).
 - `qa.scope`: scope phrases in questions; the active scope applies, and a
   question naming another scope gets a clarification.
 - `qa.answer`: list and presence answers from a verified QA bundle, with
@@ -1096,7 +1104,7 @@ wording test (work item 34.2) is open.
   sweep: 788,221 of 788,221 questions resolve to the concept asked about.
 - Clarification reason codes `concept_unknown`, `concept_too_broad`,
   `case_ambiguous` and `prediction_selection_needed`.
-- [Natural-language QA](docs/qa.md) documentation.
+- Natural-language QA documentation.
 - CI runs the synthetic modes of `qa.vocabulary` and `qa.suite`.
 
 ### Changed
@@ -1118,7 +1126,7 @@ linked and bundled by the same pipeline as the pilot.
 - `casesets.registry`: the case-set registry (`config/case_sets.json`) with
   the development set `dev-30-v1` (upstream validation partition) and the
   evaluation set `eval-100-v1` (upstream test partition), fixed before any
-  draw ([case sets](docs/case-sets.md)).
+  draw (case sets).
 - `casesets.selection`: seeded case-set selection from the upstream
   partitions, verified against the run-binding record.
 - `sources.pilot --case-set`: extraction of exactly the subjects of a
@@ -1155,13 +1163,13 @@ with continuous integration and a release workflow.
   the source snapshot and the closure record's cases; readable names with a
   stated source; scoped retrieval with explicit coverage; QA and explanation
   bundle sets (`evidence-bundles\pilot10-v1`)
-  ([ADR 0004](docs/decisions/0004-evidence-contracts.md)).
+  (ADR 0004).
 - `gnn.linkage`: driver-to-event linkage record
   (`event-linkage-pilot10-v1`); every graph edge and driver of the pilot
   verifies.
 - `evidence.policy`: the evidence claim policy (`evidence-policy-v1`,
   `config/evidence_policy.json`), which allows statements citing linked
-  events ([ADR 0005](docs/decisions/0005-event-linkage-and-claim-policy.md)).
+  events (ADR 0005).
 - Continuous integration on a Windows runner: compile, release-metadata
   check, test suite, synthetic module modes, publication audit and a
   clean-tree check (`.github/workflows/ci.yml`).
@@ -1217,11 +1225,11 @@ Relative to the untagged pre-release development tree:
 
 - All storage moved to one permission-restricted NTFS volume; encryption at
   rest is recorded but no longer required
-  ([ADR 0001](docs/decisions/0001-single-volume-storage.md)).
+  (ADR 0001).
 - Tools reorganised into the `ehr_evidence_app` package, run with
-  `python -m` ([ADR 0003](docs/decisions/0003-package-layout.md)).
+  `python -m` (ADR 0003).
 - Missing source-event linkage now restricts specific claims instead of
-  blocking whole cases ([ADR 0002](docs/decisions/0002-phase-3-closure.md)).
+  blocking whole cases (ADR 0002).
 
 ### Fixed
 

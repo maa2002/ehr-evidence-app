@@ -32,7 +32,6 @@ SCRIPT = os.path.join(SRC_ROOT, "ehr_evidence_app", "tracking",
                       "connection.py")
 DECLARATION_PATH = os.path.join(REPO_ROOT, "config",
                                 "clearml_connection.json")
-DOC_PATH = os.path.join(REPO_ROOT, "docs", "experiment-tracking.md")
 
 from ehr_evidence_app.tracking import connection as checker  # noqa: E402
 from ehr_evidence_app.storage import policy as guard  # noqa: E402
@@ -667,7 +666,7 @@ class LeakageTests(unittest.TestCase):
         url = re.compile(r"(?i)\b[a-z][a-z0-9+.-]*://[^\s\"'`)<>\]]+")
         user_path = re.compile(r"(?i)\b[A-Z]:(?:\\{1,2}|/)Users(?:\\{1,2}|/)")
         approved = set(checker.ENDPOINTS.values())
-        for path in (DECLARATION_PATH, SCRIPT, DOC_PATH):
+        for path in (DECLARATION_PATH, SCRIPT):
             with self.subTest(path=os.path.basename(path)):
                 with open(path, "rb") as handle:
                     text = handle.read().decode("utf-8")

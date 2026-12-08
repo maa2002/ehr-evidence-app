@@ -276,7 +276,7 @@ def lock_problems(path=LOCK_PATH):
     """Return ({name: version}, problems) for the committed lock file."""
     if not os.path.isfile(path):
         return {}, ["requirements/app.lock.txt is missing: lock resolution "
-                    "pending (see docs/environments.md)"]
+                    "pending"]
     with open(path, "r", encoding="utf-8") as handle:
         pins, problems = parse_lock(handle.read())
     problems += ["lock does not pin %s" % name
@@ -345,8 +345,7 @@ def environment_problems(environment, root):
     python = ntpath.join(environment, "Scripts", "python.exe")
     if not os.path.isfile(python):
         return ["the application environment does not exist yet at the "
-                "configured UV_PROJECT_ENVIRONMENT (see "
-                "docs/environments.md)"]
+                "configured UV_PROJECT_ENVIRONMENT"]
     try:
         settings = read_pyvenv(environment)
     except OSError as error:

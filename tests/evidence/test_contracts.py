@@ -1,12 +1,13 @@
 """Synthetic checks for ehr_evidence_app.evidence.contracts.
 
 Requests, responses and limits are invented inline; the real-repository
-cases read only the committed limits configuration and JSON Schemas.
+cases read only the committed limits configuration.
 """
 
 import io
 import json
 import os
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 
@@ -239,23 +240,31 @@ class LimitsTests(unittest.TestCase):
 
 
 class SchemaTests(unittest.TestCase):
-    """Committed JSON Schemas match the models."""
+    """The JSON Schemas come from the models."""
 
-    def test_committed_schemas_match_the_models(self):
-        """No committed schema drifts from its model."""
-        self.assertEqual(contracts.schema_drift(), [])
+    def test_every_contract_has_a_schema(self):
+        """Each contract's schema is named by its file."""
         self.assertEqual(sorted(contracts.json_schemas()), [
             "candidate.schema.json", "execution-limits.schema.json",
             "explanation-bundle.schema.json", "qa-bundle.schema.json",
             "record-bundle.schema.json", "request.schema.json",
             "response.schema.json"])
 
-    def test_drift_is_detected(self):
-        """A changed or missing schema is reported by name."""
-        self.assertEqual(contracts.schema_drift(schemas={
-            "request.schema.json": {"changed": True},
-            "absent.schema.json": {}}),
-            ["absent.schema.json", "request.schema.json"])
+    def test_written_schemas_are_canonical(self):
+        """--write-schemas writes each schema's canonical text."""
+        schemas = contracts.json_schemas()
+        with tempfile.TemporaryDirectory() as directory:
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(contracts.main(
+                    ["--write-schemas", directory]), 0)
+            self.assertIn("Schemas written: 7", output.getvalue())
+            self.assertEqual(sorted(os.listdir(directory)), sorted(schemas))
+            for name, schema in schemas.items():
+                with open(os.path.join(directory, name), "r",
+                          encoding="utf-8", newline="") as handle:
+                    self.assertEqual(handle.read(),
+                                     contracts.schema_text(schema))
 
     def test_schema_text_is_canonical(self):
         """Keys are sorted, indented by two, with a final newline."""
@@ -264,10 +273,10 @@ class SchemaTests(unittest.TestCase):
 
 
 class CommandTests(unittest.TestCase):
-    """The default command checks limits, examples and schemas."""
+    """The default command checks the limits and the examples."""
 
     def test_checks_pass(self):
-        """Valid examples pass, invalid ones fail, schemas match."""
+        """Valid examples pass and invalid ones fail."""
         self.assertEqual(contracts.run_checks(), [])
         output = io.StringIO()
         with redirect_stdout(output):

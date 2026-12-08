@@ -10,14 +10,14 @@ for the final admission and the recorded concepts behind it.
 [![Release workflow](https://github.com/maa2002/ehr-evidence-app/actions/workflows/release.yml/badge.svg)](https://github.com/maa2002/ehr-evidence-app/actions/workflows/release.yml)
 [![Version](https://img.shields.io/badge/version-1.0.0-2e7d5b)](CHANGELOG.md)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab?logo=python&logoColor=white)](docs/environments.md)
-[![Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078d4)](docs/environments.md)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab?logo=python&logoColor=white)
+![Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078d4)
 
 [![Data: MIMIC-IV 3.1](https://img.shields.io/badge/data-MIMIC--IV%203.1-6f42c1)](https://physionet.org/content/mimiciv/3.1/)
 [![OMOP CDM](https://img.shields.io/badge/standard-OMOP%20CDM-e8710a)](https://github.com/OHDSI/MIMIC)
 [![Model: MedGemma 1.5 4B](https://img.shields.io/badge/model-MedGemma%201.5%204B-4285f4)](https://huggingface.co/google/medgemma-1.5-4b-it)
-[![GNN: PyTorch Geometric](https://img.shields.io/badge/GNN-PyTorch%20Geometric-ee4c2c)](docs/inherited-gnn.md)
-[![API: FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](docs/interface.md)
+![GNN: PyTorch Geometric](https://img.shields.io/badge/GNN-PyTorch%20Geometric-ee4c2c)
+![API: FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 
 </div>
 
@@ -164,8 +164,7 @@ flowchart LR
    sharing.
 
 Patient records never leave the machine: logs, console output and the
-experiment tracker carry counts, hashes and finding codes only
-([data handling](docs/data-handling.md)).
+experiment tracker carry counts, hashes and finding codes only.
 
 ## Results
 
@@ -189,9 +188,7 @@ the correct answers among all requests; coverage is the share of requests
 answered. The application released no unsupported statement. It pays for that by
 withholding some answers the baseline gave, which lowers coverage and recall.
 Of 91 explanations, the baseline gave all of them, 17 with an unsupported
-statement; the application released 73, every one supported. The full figures,
-the prose rubric, the questions typed end to end and the held-out read of
-MIMIC-IV-Ext-Instr are in [docs/final-figures.md](docs/final-figures.md).
+statement; the application released 73, every one supported.
 
 ## Quality
 
@@ -242,55 +239,9 @@ $env:PYTHONPATH = "$PWD\src"
 Then open <http://127.0.0.1:8501/>; Ctrl+C stops it. The tests run with
 `.venv\Scripts\python -m pytest -q`.
 
-## Documentation
-
-| Document | Contents |
-| :--- | :--- |
-| [Architecture](docs/architecture.md) | Purpose, Data Flow, Packages, Configuration, Design Rules |
-| [Data Handling](docs/data-handling.md) | Storage Layout, Destinations, Path Checks, Publication Audit, Secrets |
-| [Source Data](docs/source-data.md) | OMOP Source, Staged Exports, Bounded Pilot Extraction |
-| [Inherited GNN](docs/inherited-gnn.md) | Model, Bridge Contract, Identity Mapping, Target and History, Parity, Limitations |
-| [Model Outputs](docs/model-outputs.md) | Published Records, Superseded Flags, Admission, Claim Policy |
-| [Record Evidence](docs/evidence.md) | Contracts, Evidence Records, Scopes and Coverage, Event Linkage, Bundles |
-| [Case Sets](docs/case-sets.md) | Development and Evaluation Case Sets: Registry, Draw Rule, Preparation |
-| [Natural-Language QA](docs/qa.md) | Interpretation, Scope, Concept Resolution and Matching, Answers, Suites |
-| [Validation](docs/validation.md) | Candidate Contract, Checks, Explanations, Release Gate, Mutation Suite |
-| [Generation](docs/generation.md) | Model-Written Candidates: Schema, the Model's View of the Evidence, Prompt, Limits, Fallbacks |
-| [API and Interface](docs/interface.md) | The Local API, Its Routes, the Page, Access Checks and the Launcher |
-| [Experiment Tracking](docs/experiment-tracking.md) | ClearML Policy and Connection, Controlled Tracking, the Final Figures, Lineage |
-| [The Final Evaluation](docs/assessment.md) | Partition, References, Baseline, Paired Runner, Metrics, Prose Rubric, the Freeze |
-| [Final Figures](docs/final-figures.md) | The Final Run's Figures and How to Read Them |
-| [Acceptance Matrix](docs/acceptance.md) | Each Acceptance Test and Requirement, with What Was Run and Observed |
-| [Environments](docs/environments.md) and [Development](docs/development.md) | Environments, Set-Up, Tests, CI, Reconstruction, Releases |
-| [Decisions](docs/decisions/) and [Changelog](CHANGELOG.md) | Architecture Decision Records and Release History |
-
-<details>
-<summary>Packages In <code>src/ehr_evidence_app</code></summary>
-
-| Package | Responsibility |
-| :--- | :--- |
-| `storage` | Fixed Storage Roots, Path Checks, Destination Set-Up, Volume Preflight |
-| `sources` | OMOP Export Staging; Bounded Read-Only Extraction of MIMIC-IV Tables |
-| `gnn` | The Inherited Model's Identity, Validation, Identity Mapping, Parity, Outputs, Provenance, Event Linkage |
-| `evidence` | Request and Response Contracts, Evidence Records, Scoped Retrieval, QA, Explanation and Record Bundles |
-| `casesets` | Versioned Development and Evaluation Case Sets: Registry and Seeded Selection |
-| `qa` | Vocabularies, Question Interpretation, Concept and Scope Resolution, Answers, Suites |
-| `validation` | Candidate Contract, Checks, Template Explanation, Release Gate, Mutation Suite |
-| `generation` | Model-Written Candidates: Document Schema, the Model's View of the Evidence, Prompt, Adapter, Worker, Measurement |
-| `assessment` | The Final Evaluation: Partition, References, Baseline, Paired Runner, Metrics, Rubric, End-to-End Assessment, Freeze |
-| `api` and `interface` | The Local API, Its Access Boundary, the Launcher and the Page |
-| `tracking` | Tracker Policy, ClearML Connection Checks, Controlled Tracking, Measurements, Lineage |
-| `environment` and `quality` | Environment Verification; Publication Audit and Release Checks |
-
-</details>
-
 ## Reproducing the Full System
 
-The full system needs credentialed data and a few external pieces. With them,
-[docs/environments.md](docs/environments.md) and
-[docs/development.md](docs/development.md) describe the set-up, and the
-[reconstruction](docs/development.md#reconstruction-and-restart) gives the
-order in which a fresh clone was rebuilt and restarted.
+The full system needs credentialed data and a few external pieces.
 
 | What | Where |
 | :--- | :--- |
@@ -305,8 +256,7 @@ order in which a fresh clone was rebuilt and restarted.
 | A GPU with Minimum 8 GB VRAM | |
 
 The GNN run this project uses is the knowledge-graph variant of the diagnosis
-task, replicated with a test macro AUROC of 0.906 over 275 diagnosis labels
-([inherited GNN](docs/inherited-gnn.md)).
+task, replicated with a test macro AUROC of 0.906 over 275 diagnosis labels.
 
 ## Licences
 

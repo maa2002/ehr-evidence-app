@@ -177,8 +177,6 @@ SCRATCH_GIT_SETTINGS = ("user.name=Synthetic Tester",
                         "commit.gpgsign=false", "tag.gpgsign=false",
                         "core.autocrlf=false", "core.fsmonitor=false",
                         "gc.auto=0", "maintenance.auto=false")
-SANITISED_DOCUMENTS = ("docs\\development.md", "docs\\environments.md",
-                       "docs\\inherited-gnn.md")
 
 
 def make_junction(test, link, target):
@@ -833,16 +831,8 @@ class RealRepositoryTestCase(unittest.TestCase):
                 self.assertEqual(audit.content_findings(relative, data,
                                                         self.rules), [])
 
-    def test_sanitised_documents_use_the_placeholder(self):
-        """Command examples use $GnnPython and no account path remains."""
-        for relative in SANITISED_DOCUMENTS:
-            with self.subTest(relative=relative):
-                with open(os.path.join(REPO_ROOT, relative), "r",
-                          encoding="utf-8") as handle:
-                    text = handle.read()
-                self.assertIn("$GnnPython = 'C:\\path\\to\\omopgnn\\"
-                              "python.exe'", text)
-                self.assertIn("& $GnnPython ", text)
+    def test_paths_use_the_account_placeholder(self):
+        """The GNN interpreter's location names no account."""
         with open(PATHS_PATH, "r", encoding="utf-8") as handle:
             paths = json.load(handle)
         entries = paths["locations_outside_this_configuration"]["entries"]
