@@ -189,6 +189,16 @@ change interfaces.
   versioning note, the environments table, the comments of
   `pyproject.toml`, the rule versions in three docstrings and a heading
   repeated in release 0.10.0 here are corrected too.
+- The check that the page holds no inline script, style or event handler
+  missed them written in capitals (`<SCRIPT>`, `ONCLICK=`); it now reads
+  the page with an HTML parser, as a browser does.
+
+### Security
+
+- The locked dependencies with published security advisories are
+  updated: Pillow 13.0.0 (brought in by ClearML) and certifi 2026.10.18
+  in the application's lock; filelock 4.3.0, setuptools 84.1.0 and
+  certifi 2026.10.18 in the model worker's lock.
 
 ## [1.0.0] - 2026-10-06
 

@@ -10,6 +10,7 @@ and icon the script names is in the page.
 import os
 import re
 import unittest
+from html.parser import HTMLParser
 
 from ehr_evidence_app.interface import app as interface
 
@@ -20,6 +21,46 @@ def read(name):
     """Return one of the page's files."""
     with open(os.path.join(STATIC, name), "r", encoding="utf-8") as handle:
         return handle.read()
+
+
+class InlineFinder(HTMLParser):
+    """Finds what markup carries inline: each script that holds text, each
+    style element, and each style or event-handler attribute. Tag and
+    attribute names are read in any case, as a browser reads them."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.found = []
+        self.script = None
+
+    def handle_starttag(self, tag, attrs):
+        """Note a style element and any style or handler attribute."""
+        if tag == "script":
+            self.script = []
+        elif tag == "style":
+            self.found.append("style element")
+        self.found.extend("%s %s" % (tag, name) for name, _ in attrs
+                          if name == "style" or name.startswith("on"))
+
+    def handle_data(self, data):
+        """Keep the text inside a script."""
+        if self.script is not None:
+            self.script.append(data)
+
+    def handle_endtag(self, tag):
+        """Note a script that holds text."""
+        if tag == "script" and self.script is not None:
+            if "".join(self.script).strip():
+                self.found.append("script")
+            self.script = None
+
+
+def inline_parts(markup):
+    """Return what markup carries inline, in the order it appears."""
+    finder = InlineFinder()
+    finder.feed(markup)
+    finder.close()
+    return finder.found
 
 
 class StaticTests(unittest.TestCase):
@@ -35,14 +76,36 @@ class StaticTests(unittest.TestCase):
 
     def test_nothing_inline(self):
         """The page has no inline script, style or event handler, so that
-        the policy need admit none."""
+        the policy need admit none; a script added at its end is found,
+        so the whole page is read."""
         page = read(interface.PAGE)
-        for script in re.findall(r"<script\b[^>]*>(.*?)</script>", page,
-                                 flags=re.S):
-            self.assertEqual(script.strip(), "")
-        self.assertNotRegex(page, r"<style\b")
-        self.assertNotRegex(page, r"\sstyle\s*=")
-        self.assertNotRegex(page, r"\son[a-z]+\s*=")
+        self.assertEqual(inline_parts(page), [])
+        self.assertEqual(inline_parts(page.replace(
+            "</body>", "<script>start()</script></body>")), ["script"])
+
+    def test_inline_parts_in_any_form(self):
+        """Inline parts are found in any case and spacing; a script loaded
+        from a file, and text or a name that only looks like a handler,
+        are not inline."""
+        cases = (
+            ('<script type="module" src="/static/app.js"></script>', []),
+            ("<script>\n</script>", []),
+            ("<script>start()</script>", ["script"]),
+            ("<SCRIPT>start()</SCRIPT >", ["script"]),
+            ('<script type="module">\n  start()\n</script>', ["script"]),
+            ("<style>p {}</style>", ["style element"]),
+            ("<Style>p {}</Style>", ["style element"]),
+            ('<p style="color: red">Text</p>', ["p style"]),
+            ('<p STYLE="color: red">Text</p>', ["p style"]),
+            ('<button onclick="start()">Go</button>', ["button onclick"]),
+            ('<body ONLOAD="start()">', ["body onload"]),
+            ("<img src=x onerror=start()>", ["img onerror"]),
+            ("<p>Click on = here</p>", []),
+            ('<a href="#" data-on="x">Link</a>', []),
+        )
+        for markup, expected in cases:
+            with self.subTest(markup=markup):
+                self.assertEqual(inline_parts(markup), expected)
 
     def test_no_other_site(self):
         """No file names an address of another site; the SVG namespace
