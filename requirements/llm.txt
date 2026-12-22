@@ -7,7 +7,7 @@
 #     --generate-hashes --default-index https://pypi.org/simple
 #     -o requirements\llm.lock.txt
 torch==2.14.0
-transformers==5.17.0
+transformers==5.25.0
 accelerate==1.15.0
 safetensors==0.8.0
 tokenizers==0.23.2
